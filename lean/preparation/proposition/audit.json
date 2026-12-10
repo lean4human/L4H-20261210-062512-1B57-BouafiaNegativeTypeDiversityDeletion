@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exclusion of zero cardinality corresponds to the absence of a probability measure on the empty set.",
+      "clause": "finite-input",
+      "conclusion": "The consequent asks for an actual correct algorithm return for each such metric instance.",
+      "definitions": "An enumeration by Fin n transfers the metric from any finite set and preserves every distance in the question.",
+      "dependencies": "Page 18 names the input class, and section 2.1 specifies probability measures on the input space.",
+      "hypotheses": "The input has positive cardinality and satisfies the square-root Hilbert embedding predicate.",
+      "nonvacuity": "The one-point metric satisfies negative type and is among the quantified instances.",
+      "quantifiers": "Every positive natural cardinality and every metric on Fin n appear before the negative-type implication.",
+      "scope_and_credit": "The universal finite negative-type question is due to Philippe Bouafia, p. 18, second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coincident pair has square-root distance zero, and distinct points have positive square-root distance.",
+      "clause": "negative-type",
+      "conclusion": "This predicate gives exactly the negative-type input hypothesis in the finite setting.",
+      "definitions": "The embedded distance is the square root of the input distance and the map is injective.",
+      "dependencies": "Section 2.2 provides the square-root convention, and the Hilbert span of finitely many points gives the finite model.",
+      "hypotheses": "The finite image spans a finite-dimensional real inner-product space and has Euclidean coordinates.",
+      "nonvacuity": "A singleton embeds by the constant zero vector, which is injective on a one-point domain.",
+      "quantifiers": "The Euclidean dimension and map are existential for each input metric, and the distance identity covers every pair.",
+      "scope_and_credit": "Bouafia uses the square-root Hilbert formulation of negative type on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entry is exp of zero and equals one, including on a singleton.",
+      "clause": "exponential-similarity",
+      "conclusion": "The resulting matrix supplies both the principal systems and the energy objective.",
+      "definitions": "The kernel exponent is the negative of the original distance, at scale one.",
+      "dependencies": "Section 2.1 defines the exponential similarity, and Theorem 1 gives positive definiteness on negative-type inputs.",
+      "hypotheses": "The metric is installed as the local instance and each distance is real and finite.",
+      "nonvacuity": "All entries are strictly positive, so an active equation equaling one requires some positive weight.",
+      "quantifiers": "The similarity definition supplies a real entry for every ordered pair of original indices.",
+      "scope_and_credit": "The similarity definition is Bouafia's section 2.1 convention used by Algorithm 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero extension accounts for deleted points while keeping a vector indexed by the original space.",
+      "clause": "principal-solve",
+      "conclusion": "The definition returns the unique active solution at its active indices and zero elsewhere.",
+      "definitions": "The two subtype inclusions select the same row and column set, and mulVec applies the inverse to the ones vector.",
+      "dependencies": "Algorithm 1 initializes w to zero before assigning its active restriction, and Theorem 1 guards inversion.",
+      "hypotheses": "FirstStop asserts nonemptiness and a nonzero determinant for each active system that leads to the return.",
+      "nonvacuity": "The diagonal similarity equals one, so the solve on any singleton active set yields weight one.",
+      "quantifiers": "The weighting is defined for every original index at every active set used in the recursion.",
+      "scope_and_credit": "Lines 5–6 of Bouafia's Algorithm 1 give both the restriction and the extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights pass the stop test and are omitted from the next active set if another solve is required.",
+      "clause": "deletion-and-stop",
+      "conclusion": "The first nonnegative solve is terminal, and each earlier solve continues with the positive-weight subset.",
+      "definitions": "Filter retains strictly positive active weights and stopped allows every nonnegative coordinate.",
+      "dependencies": "The proof of Theorem 4 describes a nonzero nonnegative terminal vector and resolves the reversed printed test.",
+      "hypotheses": "All previously deleted indices are zero, so the printed positive filter over X equals the filter over A.",
+      "nonvacuity": "Each failed stop has a negative active coordinate and at least one positive active coordinate, so the active set strictly shrinks and stays nonempty.",
+      "quantifiers": "The recursion starts at index zero and the stop predicate checks every coordinate of the current weighting.",
+      "scope_and_credit": "The source proof supplies the intended boundary for Bouafia's line 8 stopping condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the earlier-stop condition is empty, and the initial solve still has to be valid.",
+      "clause": "first-return",
+      "conclusion": "The target separately requires existence of a first stop and checks the output at every such stop.",
+      "definitions": "The predicate joins genuine nonsingular solves, absence of an earlier stop, and nonnegativity at k.",
+      "dependencies": "Page 18 names principal invertibility, and page 16 proves the active-set nonemptiness argument used here.",
+      "hypotheses": "Positivity of similarity gives a positive active entry, and positive definiteness gives every required inverse.",
+      "nonvacuity": "Finite strict decrease at every continuation and preservation of nonemptiness force a finite stop.",
+      "quantifiers": "FirstStop tests all l ≤ k for valid solves and all l < k for failure of the stop predicate.",
+      "scope_and_credit": "The Lean guards make explicit the return contract of Bouafia's algorithm on the question's input class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero terminal weights normalize to zero and the target explicitly requires a positive denominator.",
+      "clause": "positive-normalization",
+      "conclusion": "The strictly positive denominator yields nonnegative output coordinates with total weight one.",
+      "definitions": "Mass sums the zero-extended weights over all original indices, and output divides each coordinate by that sum.",
+      "dependencies": "The normalization uses Algorithm 1 lines 9–10 and the terminal weighting described by the proof on p. 16.",
+      "hypotheses": "The terminal vector is nonnegative and satisfies a system with a nonempty active set and a nonzero right-hand side.",
+      "nonvacuity": "A nonzero nonnegative terminal vector has at least one positive summand and strictly positive mass.",
+      "quantifiers": "For each first stop, the target requires positive mass and tests the corresponding normalized output.",
+      "scope_and_credit": "The p. 18 question asks for the returned maximizing measure, and these clauses track the steps that produce it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary points with zero coordinates and competitors supported on deleted indices are both included.",
+      "clause": "global-optimum",
+      "conclusion": "The output energy is at most every feasible competitor energy, giving the requested diversity maximum.",
+      "definitions": "StdSimplex provides nonnegative normalized weights, and the double sum is the finite average similarity of a probability.",
+      "dependencies": "Equations (2.1)–(2.2) give minimization of average similarity, whose positive reciprocal gives diversity.",
+      "hypotheses": "The comparator uses the original metric's fixed kernel and includes probabilities with mass on any original index.",
+      "nonvacuity": "A point mass is feasible on any nonempty input, and the output itself must have simplex weights.",
+      "quantifiers": "The output must represent a simplex point, and the inequality quantifies over every simplex point on Fin n.",
+      "scope_and_credit": "Bouafia posed the question and proved the weighted-tree theorem. The pinned TrureTuring declaration refutes this universal conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06548e2129e46f995b37c60b24b5d3dde599590d89bfc3792cf39bd741c7d8a0",
+  "repository": "lean4human/L4H-20261210-062512-1B57-BouafiaNegativeTypeDiversityDeletion",
+  "reviewer_operation": "site-review-PxRfLUIlQR7P15u_h-n-g8zrqamOgT_U8ZUCGN7teqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second question on p. 18 obtains its meaning from Algorithm 1 and the proof of Theorem 4 on p. 16, the negative-type definition and positivity theorem on pp. 4–5, and the energy definition on pp. 3–4. The clauses track the full input class, square-root embedding, similarity kernel, zero-extended solve, initialization and deletion, first stop and guarded inverses, positive normalization, and minimization over every probability on the original finite space. The ordinary Euclidean question and real-tree support question have separate coordinates.",
+  "source_digest": "9e7773b9eb859197f857053d4a909d1d6e796503184e091d083f6c1a3c469865",
+  "target_id": "proposition"
+}
