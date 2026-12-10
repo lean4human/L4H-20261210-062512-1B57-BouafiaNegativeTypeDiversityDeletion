@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062512-1B57-BouafiaNegativeTypeDiversityDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(X,d)$ be any nonempty finite metric space of negative type. Set $Z_{xy}=e^{-d(x,y)}$. Run DiversityMaximizingMeasure with initial active set $A=X$. At each iteration, solve $Z_A(w|_A)=\\mathbf 1_A$, where $Z_A$ is the principal submatrix indexed by $A$, and extend $w$ by zero on $X\\setminus A$. If all coordinates of $w$ are nonnegative, stop. Otherwise replace $A$ by $\\{x\\in A:w_x>0\\}$ and repeat.\n\nIs it true that on every such input the algorithm reaches a first stop, with nonempty active sets and invertible submatrices on all solves up to that stop, and the stopped weight has positive mass $s=\\sum_{x\\in X}w_x$ and returns a diversity-maximizing probability $p=w/s$? That is, $p$ belongs to the probability simplex on the original space $X$ and minimizes\n$$\\sum_{x,y\\in X} Z_{xy}p_xp_y$$\nover that entire simplex.",
+          "title": "Does Bouafia’s diversity deletion algorithm work on all finite negative-type metric spaces?",
+          "value": "Theorem 4 validates the deletion rule for finite weighted trees. This question asks whether negative type alone suffices for the same rule to find a global optimum, even when deleted points cannot be reintroduced."
+        },
+        "zh": {
+          "statement": "设 $(X,d)$ 为任意非空有限负型度量空间，令 $Z_{xy}=e^{-d(x,y)}$。运行 DiversityMaximizingMeasure，初始活跃集为 $A=X$。每轮求解 $Z_A(w|_A)=\\mathbf 1_A$，其中 $Z_A$ 是以 $A$ 为指标集的主子矩阵，再将 $w$ 在 $X\\setminus A$ 上补零。若 $w$ 的各分量均非负，则停止。否则将 $A$ 更新为 $\\{x\\in A:w_x>0\\}$，继续迭代。\n\n对所有这样的输入，算法是否都能到达首次停止的迭代，且截至该轮的每次求解均有非空活跃集和可逆主子矩阵，停止时的权重总和 $s=\\sum_{x\\in X}w_x$ 为正，归一化输出 $p=w/s$ 是多样性最大化概率测度？也就是说，$p$ 属于原空间 $X$ 上的概率单纯形，并在整个单纯形上最小化\n$$\\sum_{x,y\\in X} Z_{xy}p_xp_y$$",
+          "title": "Bouafia 的多样性权重删除算法对所有有限负型度量空间都正确吗？",
+          "value": "定理 4 证明了删除规则在有限加权树上的正确性。本题问当删去的点无法重新加入时，仅凭负型能否保证该规则找到全局最优概率测度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Philippe Bouafia"
+        ],
+        "locator": "§4.1, printed and PDF p. 18, the second question in the “Open problem” paragraph following Theorem 4: “Of all finite metric spaces of negative type?”",
+        "path": "README.md",
+        "prior_credit": "Bouafia proves correctness on weighted trees in Theorem 4. The cited TrureTuring declaration refutes the universal finite negative-type assertion with a five-point scaled Hamming metric. Both solves are nonsingular and the algorithm stops with positive mass, but a probability on the original space has strictly smaller energy.",
+        "revision": "4cd744f72aafca2eed67f8f28f070abf4bdcda7d",
+        "sha256": "9e7773b9eb859197f857053d4a909d1d6e796503184e091d083f6c1a3c469865"
+      },
+      "state": "preparing",
+      "target_digest": "bdd9ab1b8e41f644d935322a955764f24173870d5e44b90d3f900b511cbb3aa0"
+    }
+  }
 }
