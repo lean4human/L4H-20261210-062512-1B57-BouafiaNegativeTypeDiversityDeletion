@@ -24,6 +24,30 @@
           "value": "定理 4 证明了删除规则在有限加权树上的正确性。本题问当删去的点无法重新加入时，仅凭负型能否保证该规则找到全局最优概率测度。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty space has no probability output. A zero coordinate permits a terminal stop and is removed only if another solve occurs. The first solve can itself stop, and every solve up to and including the stop is guarded.",
+        "correspondence": {
+          "conclusion": "An actual first nonnegative solve exists, each visited solve uses a nonempty active set and an invertible matrix, and the positive-mass normalized output minimizes average similarity among all original-space probabilities.",
+          "correspondence": "Theorem 4's proof on p. 16 determines the nonnegative stop despite the reversed test in line 8. Lines 3 and 5–7 and 9–11 agree with the initialization, inverse, filter and normalization in Lean. Equations (2.1)–(2.2) give the energy comparison.",
+          "definitions": "Section 2.2 defines negative type via Hilbert embeddability of the square-root metric. Section 2.1 defines exponential similarity, and Algorithm 1 specifies the zero-extended weighting, retained set and normalization.",
+          "hypotheses": "The input is a nonempty finite metric space of negative type. Labeling by Fin n preserves this domain, and Theorem 1 gives invertibility of its nonempty principal similarity matrices.",
+          "reviewer": "site-review-PxRfLUIlQR7P15u_h-n-g8zrqamOgT_U8ZUCGN7teqQ",
+          "scope": "This is Bouafia's second question on p. 18. The ordinary Euclidean-distance question on the same page is separately stated. The weighted-tree theorem and the compact real-tree support question have their own scopes.",
+          "source_statement": "The second question in the Open problem paragraph on p. 18 of arXiv:2605.03681v1 asks whether Algorithm 1 correctly computes the maximizing-diversity measure of all finite metric spaces of negative type."
+        },
+        "dependencies": "Use Algorithm 1 and Theorem 4's proof for the iteration, Theorem 1 for nonsingular principal submatrices, and equations (2.1)–(2.2) for the minimization. The cited result belongs to the separate disproof submission.",
+        "domains": "Every positive cardinality and every metric on that finite set are quantified. The image of any finite square-root Hilbert embedding lies in a finite-dimensional real span, so an existential Euclidean dimension preserves the input class.",
+        "evidence": {
+          "audit_sha256": "49abb2f1fe3c99f6ec5ebba771b6b7490c6c5cef12bce8833e4e404ad5edc188",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06548e2129e46f995b37c60b24b5d3dde599590d89bfc3792cf39bd741c7d8a0"
+        },
+        "nonvacuity": "The existential first-stop condition forces the procedure to reach an output. On a singleton the initial similarity matrix is [1] and its unit weighting yields the sole feasible probability. Positive mass prevents division by zero.",
+        "preparer": "site-publication-4cd744f72aafca2eed67f8f28f070abf4bdcda7d",
+        "reviewer": "site-review-PxRfLUIlQR7P15u_h-n-g8zrqamOgT_U8ZUCGN7teqQ",
+        "source_sha256": "9e7773b9eb859197f857053d4a909d1d6e796503184e091d083f6c1a3c469865",
+        "target_digest": "bdd9ab1b8e41f644d935322a955764f24173870d5e44b90d3f900b511cbb3aa0"
+      },
       "source": {
         "authors": [
           "Philippe Bouafia"
@@ -34,7 +58,7 @@
         "revision": "4cd744f72aafca2eed67f8f28f070abf4bdcda7d",
         "sha256": "9e7773b9eb859197f857053d4a909d1d6e796503184e091d083f6c1a3c469865"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bdd9ab1b8e41f644d935322a955764f24173870d5e44b90d3f900b511cbb3aa0"
     }
   }
